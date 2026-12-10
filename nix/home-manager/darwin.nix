@@ -138,6 +138,7 @@
       "postman"
       "protonvpn"
       "raycast"
+      "rex-app"
       "spotify"
       "surfshark"
       "tor-browser"
