@@ -16,7 +16,7 @@ function findTarget(bundleID) {
   return win ? { app, win } : null;
 }
 
-// Try immediately. Poll only while macOS is launching, focusing, or leaving full screen.
+// Try immediately. Poll only while macOS is launching or focusing.
 async function waitFor(request, read, seconds) {
   const deadline = hs.timer.absoluteTime() + seconds * 1e9;
   while (request === latestRequest) {
@@ -40,16 +40,13 @@ async function switchTo(bundleID) {
   const { app, win } = target;
   if (app.isHidden) app.unhide();
   if (win.isMinimized) win.isMinimized = false;
-  if (win.isFullscreen) {
-    win.isFullscreen = false;
-    await waitFor(request, () => !win.isFullscreen, 3);
-    if (request !== latestRequest) return;
-  }
   if (!(app.isActive && win.isFocused) && !win.focus()) throw new Error("Could not focus window");
-  const frame = win.screen?.frame;
-  const current = win.frame;
-  if (frame && !["x", "y", "w", "h"].every(key => current?.[key] === frame[key])) {
-    if (!win.moveAndResize(frame, 0)) console.warn("Could not fill the screen for " + bundleID);
+  if (!win.isFullscreen) {
+    const frame = win.screen?.frame;
+    const current = win.frame;
+    if (frame && !["x", "y", "w", "h"].every(key => current?.[key] === frame[key])) {
+      if (!win.moveAndResize(frame, 0)) console.warn("Could not fill the screen for " + bundleID);
+    }
   }
 
   // Hide the previous app only after focus transfers. A newer shortcut takes precedence.
