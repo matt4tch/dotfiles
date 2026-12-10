@@ -19,6 +19,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+    hammerspoon-tap = {
+      url = "github:Hammerspoon/homebrew-tap";
+      flake = false;
+    };
   };
 
   outputs =
@@ -28,6 +32,7 @@
       home-manager,
       nix-darwin,
       nix-homebrew,
+      hammerspoon-tap,
       ...
     }:
     let
@@ -64,6 +69,7 @@
         specialArgs = { inherit homeDirectory system username; };
         modules = [
           nix-homebrew.darwinModules.nix-homebrew
+          { nix-homebrew.taps."hammerspoon/homebrew-tap" = hammerspoon-tap; }
           { nixpkgs.overlays = [ freshOverlay ]; }
           ./nix/home-manager/darwin.nix
           home-manager.darwinModules.home-manager

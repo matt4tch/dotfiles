@@ -17,6 +17,22 @@
         "type": "github"
       }
     },
+    "hammerspoon-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796860553,
+        "narHash": "sha256-ZKjcTjsC3tQ7/MdN/HBLCjRW7OXIwtj5JPRUMiYUoII=",
+        "owner": "Hammerspoon",
+        "repo": "homebrew-tap",
+        "rev": "6518bd482d5c8a93d135c895673b798147d8f3b7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Hammerspoon",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -110,6 +126,7 @@
     },
     "root": {
       "inputs": {
+        "hammerspoon-tap": "hammerspoon-tap",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",

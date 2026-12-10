@@ -510,6 +510,7 @@ in
   };
 
   xdg.configFile = {
+    "Hammerspoon2/init.js".source = ../../hammerspoon/init.js;
     "gh/config.yml".source = ../../gh/config.yml;
     "ghostty".source = ../../ghostty;
     "nvim".source = pkgs.symlinkJoin {

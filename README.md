@@ -68,7 +68,7 @@ sudo darwin-rebuild switch --impure --flake '.#macos'
 ```
 
 Homebrew casks cover Android Studio, CapCut, ChatGPT, Codex, Discord, Ghostty,
-Google Chrome, OBS, Postman, ProtonVPN, Raycast, Spotify, Surfshark, Tor Browser,
+Google Chrome, Hammerspoon 2, OBS, Postman, ProtonVPN, Spotify, Surfshark, Tor Browser,
 and Zoom. qutebrowser's official Apple Silicon bundle is pinned directly in
 Nix because Homebrew disabled its cask; this avoids a large local Qt WebEngine
 build. App Store applications are declared by their numeric IDs and installed
