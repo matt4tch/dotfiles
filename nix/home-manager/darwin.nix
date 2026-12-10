@@ -66,6 +66,10 @@
   # its platform defaults.
   system.defaults = {
     CustomUserPreferences."com.superlogical.rex" = {
+      "Workspace.appearance" = "dark";
+      "Workspace.interfaceStyle" = "useTheme";
+      "Workspace.darkThemeID" =
+        (builtins.head (builtins.fromJSON (builtins.readFile ../../rex/themes/dracula.json))).id;
       "Workspace.terminalFontPointSize" = 16.0;
       "Workspace.terminalOptionKeyBehavior" = "left_sends_alt";
       "Workspace.terminalCopyOnSelect" = true;

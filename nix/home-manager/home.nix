@@ -444,6 +444,14 @@ in
     ".gitconfig".text = lib.generators.toGitINI config.programs.git.settings;
   };
 
+  # Rex stores its custom theme catalog as JSON in a macOS Data preference.
+  home.activation.installRexThemes = lib.mkIf pkgs.stdenv.isDarwin (
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run /usr/bin/defaults write com.superlogical.rex Workspace.customThemes -data \
+        "$(/usr/bin/od -An -v -tx1 ${../../rex/themes/dracula.json} | /usr/bin/tr -d '[:space:]')"
+    ''
+  );
+
   home.activation.ensureWritableCodexConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     codex_config=${lib.escapeShellArg "${codexHome}/config.toml"}
 
