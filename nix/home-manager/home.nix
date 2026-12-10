@@ -512,7 +512,14 @@ in
   xdg.configFile = {
     "gh/config.yml".source = ../../gh/config.yml;
     "ghostty".source = ../../ghostty;
-    "nvim".source = ../../nvim;
+    "nvim".source = pkgs.symlinkJoin {
+      name = "nvim-config";
+      paths = [ ../../nvim ];
+      # Lazy writes plugin revisions here when updating the installed plugins.
+      postBuild = ''
+        ln -sfn ${lib.escapeShellArg "${homeDirectory}/dotfiles/nvim/lazy-lock.json"} "$out/lazy-lock.json"
+      '';
+    };
   };
 
   programs.git = {
