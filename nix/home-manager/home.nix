@@ -368,6 +368,7 @@ in
   # Files without a useful native Home Manager module are still declarative:
   # activation links these version-controlled sources from the Nix store.
   home.file = {
+    ".hushlogin".text = "";
     "Library/Application Support/sioyek/keys_user.config".source = ./sioyek/keys_user.config;
     ".bash_profile".source = ../../.bash_profile;
     ".bashrc".source = ../../.bashrc;
