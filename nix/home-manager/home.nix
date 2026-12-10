@@ -419,7 +419,18 @@ in
     ".codex/AGENTS.md".source = ../../.codex/AGENTS.md;
     ".codex/hooks.json".text = builtins.toJSON {
       hooks = {
-        SessionStart = [ (codexHook "start" 30) ];
+        SessionStart = [ (codexHook "start" 30) ] ++ lib.optionals pkgs.stdenv.isDarwin [
+          {
+            hooks = [
+              {
+                type = "command";
+                command = "/bin/sh -c 'rex __internal session-start --agent codex --feature-session-naming=false 2>/dev/null || true'";
+                timeout = 5;
+                statusMessage = "Loading Rex terminal context";
+              }
+            ];
+          }
+        ];
         Stop = [ (codexHook "stop" 30) ];
         SessionEnd = [ (codexHook "end" 3) ];
       };
