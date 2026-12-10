@@ -65,6 +65,12 @@
   # were absent from the defaults database remain unmanaged so macOS can retain
   # its platform defaults.
   system.defaults = {
+    CustomUserPreferences."com.superlogical.rex" = {
+      "Workspace.terminalFontPointSize" = 16.0;
+      "Workspace.terminalOptionKeyBehavior" = "left_sends_alt";
+      "Workspace.terminalCopyOnSelect" = true;
+    };
+
     NSGlobalDomain = {
       AppleKeyboardUIMode = 0;
       ApplePressAndHoldEnabled = false;
