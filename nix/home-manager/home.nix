@@ -532,6 +532,7 @@ in
         email = "matthew4.tch@gmail.com";
       };
       init.defaultBranch = "main";
+      merge.conflictStyle = "zdiff3";
       # Let git reuse the gh CLI login for HTTPS remotes (e.g. private
       # git+https dependencies fetched by uv).
       credential."https://github.com".helper = [
@@ -543,6 +544,11 @@ in
         "!${pkgs.gh}/bin/gh auth git-credential"
       ];
     };
+  };
+
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
   };
 
   programs.fzf = {
