@@ -4,6 +4,10 @@ return {
   version = "1.*",
   opts = {
     open_cmd = vim.fn.has("macunix") == 1 and "/usr/bin/open -a qutebrowser %s" or "qutebrowser %s",
+    -- Give Hammerspoon a way to find the preview among other browser windows.
+    extra_args = vim.fn.has("macunix") == 1 and function(path)
+      return { "--page-title", "[Typst Preview] " .. vim.fs.basename(path) }
+    end or nil,
     get_root = function(path_of_main_file)
       local root = os.getenv("TYPST_ROOT")
       if root then
