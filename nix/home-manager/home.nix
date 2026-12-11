@@ -351,6 +351,7 @@ in
     # Native macOS fonts and runtimes. Signed GUI applications that cannot be
     # safely repackaged are declared as casks in darwin.nix instead.
     nerd-fonts.hack
+    tailscale-gui
     zulu17
 
   ] ++ [
