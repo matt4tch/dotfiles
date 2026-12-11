@@ -548,14 +548,23 @@ in
   programs.delta = {
     enable = true;
     enableGitIntegration = true;
+    options = {
+      line-numbers = true;
+      syntax-theme = "Dracula";
+    };
   };
 
   programs.lazygit = {
     enable = true;
     enableZshIntegration = false;
-    settings.git.diffRenderers = [
-      { command = "${lib.getExe config.programs.delta.package} --paging=never"; }
-    ];
+    settings.git.diffRenderers =
+      let
+        delta = "${lib.getExe config.programs.delta.package} --paging=never --hyperlinks --hyperlinks-file-link-format='lazygit-edit://{path}:{line}'";
+      in
+      [
+        { name = "Unified"; command = delta; }
+        { name = "Side-by-side"; command = "${delta} --side-by-side"; }
+      ];
   };
 
   programs.fzf = {
