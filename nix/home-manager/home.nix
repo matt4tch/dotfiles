@@ -321,7 +321,6 @@ in
     gnupg
     imagemagick
     jq
-    lazygit
     lean4
     luarocks
     minisat
@@ -549,6 +548,14 @@ in
   programs.delta = {
     enable = true;
     enableGitIntegration = true;
+  };
+
+  programs.lazygit = {
+    enable = true;
+    enableZshIntegration = false;
+    settings.git.diffRenderers = [
+      { command = "${lib.getExe config.programs.delta.package} --paging=never"; }
+    ];
   };
 
   programs.fzf = {
