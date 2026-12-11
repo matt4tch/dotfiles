@@ -26,9 +26,17 @@ vim.keymap.set("n", "<leader>yP", function()
   vim.notify("Yanked absolute path: " .. result)
 end, { desc = "Yank absolute file path with line number" })
 
-local notes_site = "/Users/matthew4.tch/dev/matt4tch.github.io"
-
 local function run_notes_target(target)
+  local configured = vim.env.COURSE_NOTES_SITE
+  local notes_site = vim.fs.normalize(configured and configured ~= "" and configured or "~/dev/matt4tch.github.io")
+  if vim.fn.isdirectory(notes_site) == 0 then
+    vim.notify(
+      "Website checkout missing at " .. notes_site .. ". Set COURSE_NOTES_SITE to its location.",
+      vim.log.levels.ERROR,
+      { title = "Publish notes" }
+    )
+    return
+  end
   vim.system({ "make", "-C", notes_site, target }, { text = true }, function(result)
     vim.schedule(function()
       local stdout = vim.trim(result.stdout or "")
