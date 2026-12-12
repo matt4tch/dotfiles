@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   # Landscape photos from Slava Stepanov's https://slavastepanov.ru/russiancities
   photos = builtins.fromJSON (builtins.readFile ./photos.json);
@@ -22,6 +22,7 @@ in
         "JavaScript"
         "${./apply.js}"
         "${gallery}"
+        "${config.home.homeDirectory}/Pictures/Daily Russian City"
       ];
       LimitLoadToSessionType = "Aqua";
       RunAtLoad = true;
