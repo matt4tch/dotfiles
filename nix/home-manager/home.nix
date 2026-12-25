@@ -250,29 +250,6 @@ let
     '';
   });
 
-  tmuxRestoreOnLogin = pkgs.writeShellScript "tmux-restore-on-login" ''
-    export PATH="${pkgs.tmux}/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-
-    tmux_bin="${pkgs.tmux}/bin/tmux"
-    restore_script="${pkgs.tmuxPlugins.resurrect}/share/tmux-plugins/resurrect/scripts/restore.sh"
-    bootstrap_session="__tmux_restore__"
-
-    # Preserve a server that is already running (for example, after logging
-    # out and back in without a reboot).
-    if "$tmux_bin" list-sessions >/dev/null 2>&1; then
-      exit 0
-    fi
-
-    "$tmux_bin" new-session -d -s "$bootstrap_session" || exit 1
-
-    if [[ -x "$restore_script" ]]; then
-      # Resurrect discovers the tmux socket through TMUX. run-shell supplies
-      # that context while still waiting synchronously for restoration.
-      "$tmux_bin" run-shell -t "$bootstrap_session:0.0" "$restore_script"
-    fi
-
-    "$tmux_bin" kill-session -t "=$bootstrap_session" 2>/dev/null
-  '';
 in
 
 {
@@ -696,20 +673,6 @@ in
       # plugin path is supplied directly by Nix, with no profile probing.
       set-hook -g client-detached 'run-shell "${pkgs.tmuxPlugins.resurrect}/share/tmux-plugins/resurrect/scripts/save.sh quiet"'
     '';
-  };
-
-  # Restore the last tmux-resurrect snapshot at login without relying on the
-  # mutable ~/.local/bin helper or a Homebrew tmux installation.
-  launchd.agents.tmux-restore = {
-    enable = true;
-    config = {
-      Label = "com.matthew.tmux-restore";
-      ProgramArguments = [ "${tmuxRestoreOnLogin}" ];
-      RunAtLoad = true;
-      ProcessType = "Background";
-      StandardOutPath = "${config.home.homeDirectory}/Library/Logs/tmux-restore-on-login.log";
-      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/tmux-restore-on-login.log";
-    };
   };
 
   # EventKit attributes Calendar permission to the signed application identity.
